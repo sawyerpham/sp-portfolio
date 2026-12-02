@@ -51,8 +51,14 @@
     .cards a { color: inherit; text-decoration: none; }
     .cards h2 a::after { content: ""; position: absolute; inset: 0; }
     .cards img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
-    .cards .code { position: relative; z-index: 1; align-self: flex-start; font: .8rem "Geist Mono", ui-monospace, monospace; color: var(--muted); }
-    .cards .code:hover, .cards .code:focus-visible { color: var(--fg); text-decoration: underline; }
+    .cards .code { position: relative; z-index: 1; display: grid; place-items: center; margin-right: 8px; }
+    .cards .code svg { width: 16px; height: 16px; fill: var(--muted); }
+    .cards .code:hover svg, .cards .code:focus-visible svg { fill: var(--fg); }
+    /* screenshots open large in a dialog instead of following the card link */
+    .cards .shot { position: relative; z-index: 1; display: block; margin: 0; padding: 0; border: 0; background: none; opacity: 1; pointer-events: auto; min-width: 0; min-height: 0; cursor: zoom-in; }
+    #zoom { margin: auto; padding: 0; border: 1px solid var(--line); background: var(--bg); max-width: min(1400px, 94vw); max-height: 94vh; cursor: zoom-out; }
+    #zoom img { display: block; width: 100%; height: auto; max-height: 94vh; object-fit: contain; }
+    #zoom::backdrop { background: rgb(0 0 0 / .8); }
     .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } }
     h2 { font-size: 1.1rem; display: flex; justify-content: space-between; gap: 12px; }
@@ -155,25 +161,22 @@
     <h2 class="section">Projects</h2>
     <ul class="cards">
       <li>
-        <img src="img/nba.webp" alt="" width="800" height="450" loading="lazy">
-        <h2><a href="https://fantasy.sawyerpham.dev">NBA Fantasy Assistant</a><span class="kind">LIVE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
+        <button type="button" class="shot" data-full="img/nba-full.webp" aria-label="Enlarge NBA Fantasy Assistant screenshot"><img src="img/nba.webp" alt="" width="800" height="450" loading="lazy"></button>
+        <h2><a href="https://fantasy.sawyerpham.dev">NBA Fantasy Assistant</a><span class="kind"><a class="code" href="https://github.com/sawyerpham/sleeper-nba-gm" aria-label="NBA Fantasy Assistant code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>LIVE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
         <p>Win-probability lineup engine used weekly by a 12-team league, with 370+ tests in CI.</p>
         <div class="tags"><span>Python</span><span>React</span><span>FastAPI</span><span>SQLite</span><span>Docker</span><span>CI/CD</span><span>GitHub Actions</span></div>
-        <a class="code" href="https://github.com/sawyerpham/sleeper-nba-gm">Code ↗</a>
       </li>
       <li>
-        <img src="img/poker.webp" alt="" width="800" height="450" loading="lazy">
-        <h2><a href="https://poker.sawyerpham.dev">Poker Dictionary</a><span class="kind">LIVE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
+        <button type="button" class="shot" data-full="img/poker-full.webp" aria-label="Enlarge Poker Dictionary screenshot"><img src="img/poker.webp" alt="" width="800" height="450" loading="lazy"></button>
+        <h2><a href="https://poker.sawyerpham.dev">Poker Dictionary</a><span class="kind"><a class="code" href="https://github.com/sawyerpham/pokerdictionary" aria-label="Poker Dictionary code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>LIVE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
         <p>Rust CFR solver running multithreaded in WebAssembly, a flop-to-river trainer, and a 2–9 player engine with NPC AI.</p>
         <div class="tags"><span>Python</span><span>Rust</span><span>TypeScript</span><span>React</span><span>FastAPI</span><span>SQLite</span><span>WebAssembly</span><span>Docker</span></div>
-        <a class="code" href="https://github.com/sawyerpham/pokerdictionary">Code ↗</a>
       </li>
       <li>
-        <img src="img/blackjack.webp" alt="" width="800" height="450" loading="lazy">
-        <h2><a href="https://blackjack.sawyerpham.dev">Blackjack Dictionary</a><span class="kind">LIVE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
+        <button type="button" class="shot" data-full="img/blackjack-full.webp" aria-label="Enlarge Blackjack Dictionary screenshot"><img src="img/blackjack.webp" alt="" width="800" height="450" loading="lazy"></button>
+        <h2><a href="https://blackjack.sawyerpham.dev">Blackjack Dictionary</a><span class="kind"><a class="code" href="https://github.com/sawyerpham/blackjackdictionary" aria-label="Blackjack Dictionary code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>LIVE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
         <p>Composition-dependent EV engine with memoization, served through a REST API to a React simulator.</p>
         <div class="tags"><span>Python</span><span>TypeScript</span><span>React</span><span>FastAPI</span><span>Docker</span></div>
-        <a class="code" href="https://github.com/sawyerpham/blackjackdictionary">Code ↗</a>
       </li>
       <li>
         <h2><a href="https://github.com/sawyerpham/hostage-game">Hostage</a><span class="kind">CODE<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></h2>
@@ -223,7 +226,15 @@
     <h2 class="section">Skills</h2>
     <div class="tags skills"><span>Java</span><span>Python</span><span>C</span><span>C++</span><span>Rust</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>React</span><span>Node.js</span><span>Spring Boot</span><span>FastAPI</span><span>Android</span><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>MongoDB</span><span>Neo4j</span><span>WebAssembly</span><span>WebSockets</span><span>Docker</span><span>Linux</span><span>Git</span><span>CI/CD</span><span>GitHub Actions</span><span>pytest</span><span>Playwright</span></div>
   </main>
+  <dialog id="zoom" aria-label="Screenshot"><img alt=""></dialog>
   <script>
+    const zoom = document.getElementById('zoom');
+    for (const shot of document.querySelectorAll('.shot')) shot.onclick = () => {
+      zoom.querySelector('img').src = shot.dataset.full;
+      zoom.showModal();
+    };
+    zoom.onclick = () => zoom.close();
+
     const copy = document.getElementById('copy');
     copy.onclick = async () => {
       await navigator.clipboard.writeText('sawyerqpham@gmail.com');
