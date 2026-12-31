@@ -1,0 +1,32 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    name: Deploy to sawyerpham.dev
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redeploy over SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST_KEY: 64.181.220.49 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINO1atayZVp0RD1wNtmPMPfxzmrvBpzoHttd5C3Igycw
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077 && echo "$DEPLOY_SSH_KEY" > ~/.ssh/deploy)
+          echo "$HOST_KEY" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes ubuntu@64.181.220.49
+      - name: Check the live page matches
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/live.html https://sawyerpham.dev/
+          cmp index.html /tmp/live.html
